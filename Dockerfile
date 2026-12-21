@@ -2,10 +2,10 @@
 # check=error=true
 
 # Latest version of opentofu image: https://github.com/opentofu/opentofu/releases
-FROM ghcr.io/opentofu/opentofu:1.13.11-minimal AS opentofu
+FROM ghcr.io/opentofu/opentofu:1.13.12-minimal AS opentofu
 
 # Latest version of Alpine image: https://hub.docker.com/_/alpine/tags
-FROM alpine:3.25.0 AS terramate
+FROM alpine:3.25.1 AS terramate
 
 # Latest version of terramate: https://github.com/terramate-io/terramate/releases
 ARG TERRAMATE_VERSION=0.17.4
@@ -29,7 +29,7 @@ RUN case "${TARGETARCH}" in \
     && install -m 0755 terramate /usr/local/bin/terramate
 
 # Latest version of Alpine image: https://hub.docker.com/_/alpine/tags
-FROM alpine:3.25.0 AS tofu-age
+FROM alpine:3.25.1 AS tofu-age
 
 # Latest version of tofu-age: https://github.com/specsnl/tofu-age/releases
 ARG TOFU_AGE_VERSION=0.1.1
@@ -54,10 +54,10 @@ RUN case "${TARGETARCH}" in \
     && tofu-age --version
 
 # Latest version of yq: https://hub.docker.com/r/mikefarah/yq/tags
-FROM mikefarah/yq:4.54.3 AS yq
+FROM mikefarah/yq:4.55.1 AS yq
 
 # Latest version of Alpine image: https://hub.docker.com/_/alpine/tags
-FROM alpine:3.25.0 AS upcloud-cli
+FROM alpine:3.25.1 AS upcloud-cli
 
 # Latest version of upctl: https://github.com/UpCloudLtd/upcloud-cli/releases
 ARG UPCTL_VERSION=3.37.0
@@ -80,7 +80,7 @@ RUN case "${TARGETARCH}" in \
     && tar -xzf "${archive}" upctl \
     && install -m 0755 upctl /usr/local/bin/upctl
 
-FROM alpine:3.25.0 AS base
+FROM alpine:3.25.1 AS base
 
 RUN apk add --no-cache --upgrade --no-progress \
         'ca-certificates>=20261020' \
@@ -99,7 +99,7 @@ CMD ["/bin/bash"]
 FROM base AS upctl
 
 RUN apk add --no-cache --upgrade --no-progress \
-        curl~=8.23 \
+        curl~=8.24 \
         jq~=1.8 \
         openssl~=3.5
 
